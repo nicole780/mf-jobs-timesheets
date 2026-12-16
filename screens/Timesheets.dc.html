@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Weekly dockets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheets</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,7 +33,7 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 <a href="Job.dc.html">Jobs</a>
 <a href="Schedule.dc.html">Planner</a>
 <a href="Job.dc.html#entries">Entries</a>
-<a class="on" href="Timesheets.dc.html">Weekly Dockets</a>
+<a class="on" href="Timesheets.dc.html">Timesheets</a>
 <a href="../index.html">Health &amp; Safety <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700">NEW</span></a>
 <a href="Main.dc.html#reports">Reports</a>
 <div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
@@ -42,7 +43,7 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 <div style="margin-top:14px;padding:10px 14px;font-size:12px;color:#FFD9DA">Other prototypes → home</div></div></nav>
 <main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1100px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-<div><div style="font-size:14px;color:#5B6170">Week ending Sun 13 December 2026</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:800">Weekly Dockets</h1></div>
+<div><div style="font-size:14px;color:#5B6170">Week ending Sun 13 December 2026</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:800">Timesheets</h1></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <button type="button" style="padding:10px 16px;border-radius:8px;background:#fff;border:1px solid #E31B23;color:#C8102E;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">+ Add A/L / Sick</button>
 <button type="button" style="padding:10px 16px;border-radius:8px;background:#fff;border:1px solid #D9D4CE;color:#1F2430;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Overtime sheet (PDF)</button>
@@ -50,22 +51,28 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 </div>
 </div>
 
+<div style="display:flex;gap:6px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" style="padding:9px 16px;border-radius:8px;border:none;background:{{t.bg}};color:{{t.fg}};font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{tabHours}}" hint-placeholder-val="{{true}}">
 <section aria-label="Hours this week" style="background:#fff;border-radius:12px;overflow:hidden">
-<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Hours worked – Payroll A</h2><span style="font-size:14px;opacity:.9">Pulled from crew dockets · excludes meal &amp; rest breaks</span></div>
+<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Hours – Payroll A · w/e 13 Dec</h2><span style="font-size:14px;opacity:.9">{{signedCount}} of 6 timesheets signed by the employee</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 20px;background:#F7F6F4;font-size:14px;color:#3F4451;border-bottom:1px solid #EFECE8">
+<span><b>1.</b> Every weekday starts at <b>8 hrs</b>.</span><span><b>2.</b> Approved leave from the app fills the day in by itself.</span><span><b>3.</b> Approved overtime is added on top.</span><span><b>4.</b> The employee signs their timesheet on the app.</span></div>
 <div style="overflow-x:auto;padding:4px 8px">
-<table class="t" style="min-width:820px">
-<thead><tr><th scope="col" style="width:7%">No.</th><th scope="col" style="width:21%">Employee</th><th scope="col" style="width:8%">Mon</th><th scope="col" style="width:8%">Tue</th><th scope="col" style="width:8%">Wed</th><th scope="col" style="width:8%">Thu</th><th scope="col" style="width:8%">Fri</th><th scope="col" style="width:8%">Sat</th><th scope="col" style="width:8%">Sun</th><th scope="col" style="width:8%;text-align:right">Total</th><th scope="col" style="width:8%;text-align:right">OT</th></tr></thead>
+<table class="t" style="min-width:980px">
+<thead><tr><th scope="col" style="width:5%">No.</th><th scope="col" style="width:15%">Employee</th><th scope="col" style="width:6%">Mon</th><th scope="col" style="width:6%">Tue</th><th scope="col" style="width:6%">Wed</th><th scope="col" style="width:6%">Thu</th><th scope="col" style="width:6%">Fri</th><th scope="col" style="width:5%">Sat</th><th scope="col" style="width:5%">Sun</th><th scope="col" style="width:7%;text-align:right">Basic</th><th scope="col" style="width:6%;text-align:right">OT</th><th scope="col" style="width:7%;text-align:right">Total</th><th scope="col" style="width:20%">Signed by employee</th></tr></thead>
 <tbody>
-<tr><td>06</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px;border-bottom:1px solid #EFECE8">Seán Moran</th><td>8</td><td>8</td><td style="background:#FDBA74;font-weight:700">UL</td><td>8</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">32</td><td style="text-align:right">3</td></tr>
-<tr><td>12</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px;border-bottom:1px solid #EFECE8">Niamh Kelly</th><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">40</td><td style="text-align:right">5</td></tr>
-<tr><td>18</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px;border-bottom:1px solid #EFECE8">Chris</th><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">40</td><td style="text-align:right">8</td></tr>
-<tr><td>21</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px;border-bottom:1px solid #EFECE8">Tomás Doyle</th><td style="background:#86EFAC;font-weight:700">S</td><td style="background:#86EFAC;font-weight:700">S</td><td>8</td><td>8</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">24</td><td style="text-align:right">0</td></tr>
-<tr><td>27</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px;border-bottom:1px solid #EFECE8">Ciarán Byrne</th><td>8</td><td>8</td><td>8</td><td style="background:#C4B5FD;font-weight:700">C</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">32</td><td style="text-align:right">1.5</td></tr>
-<tr><td>33</td><th scope="row" style="text-align:left;padding:11px 12px;font-size:15px">Liam Walsh</th><td style="background:#FCD34D;font-weight:700">H</td><td style="background:#FCD34D;font-weight:700">H</td><td style="background:#FCD34D;font-weight:700">H</td><td>8</td><td>8</td><td>0</td><td>0</td><td style="text-align:right;font-weight:700">16</td><td style="text-align:right">0</td></tr>
+<tr><td>06</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Seán Moran</th><td>8</td><td>8</td><td style="background:#FDBA74;font-weight:700" title="From approved leave">UL</td><td>8</td><td>8</td><td></td><td></td><td style="text-align:right">32</td><td style="text-align:right;color:#1E40AF;font-weight:700">+3</td><td style="text-align:right;font-weight:800">35</td><td><span style="font-size:12px;font-weight:700;color:{{s1c}}">{{s1}}</span><sc-if value="{{s1r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem1}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl1}}</button></sc-if></td></tr>
+<tr><td>12</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Niamh Kelly</th><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td></td><td></td><td style="text-align:right">40</td><td style="text-align:right;color:#1E40AF;font-weight:700">+5</td><td style="text-align:right;font-weight:800">45</td><td><span style="font-size:12px;font-weight:700;color:{{s2c}}">{{s2}}</span><sc-if value="{{s2r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem2}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl2}}</button></sc-if></td></tr>
+<tr><td>18</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Chris</th><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td></td><td></td><td style="text-align:right">40</td><td style="text-align:right;color:#1E40AF;font-weight:700">+8</td><td style="text-align:right;font-weight:800">48</td><td><span style="font-size:12px;font-weight:700;color:{{s3c}}">{{s3}}</span><sc-if value="{{s3r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem3}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl3}}</button></sc-if></td></tr>
+<tr><td>21</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Tomás Doyle</th><td style="background:#86EFAC;font-weight:700" title="From approved leave">S</td><td style="background:#86EFAC;font-weight:700" title="From approved leave">S</td><td>8</td><td>8</td><td>8</td><td></td><td></td><td style="text-align:right">40</td><td style="text-align:right;color:#1E40AF;font-weight:700">–</td><td style="text-align:right;font-weight:800">40</td><td><span style="font-size:12px;font-weight:700;color:{{s4c}}">{{s4}}</span><sc-if value="{{s4r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem4}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl4}}</button></sc-if></td></tr>
+<tr><td>27</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Ciarán Byrne</th><td>8</td><td>8</td><td>8</td><td style="background:#C4B5FD;font-weight:700" title="From approved leave">C</td><td>8</td><td></td><td></td><td style="text-align:right">40</td><td style="text-align:right;color:#1E40AF;font-weight:700">+1.5</td><td style="text-align:right;font-weight:800">41.5</td><td><span style="font-size:12px;font-weight:700;color:{{s5c}}">{{s5}}</span><sc-if value="{{s5r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem5}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl5}}</button></sc-if></td></tr>
+<tr><td>33</td><th scope="row" style="text-align:left;padding:11px 8px;font-size:15px;border-bottom:1px solid #EFECE8">Liam Walsh</th><td style="background:#FCD34D;font-weight:700" title="From approved leave">H</td><td style="background:#FCD34D;font-weight:700" title="From approved leave">H</td><td style="background:#FCD34D;font-weight:700" title="From approved leave">H</td><td>8</td><td>8</td><td></td><td></td><td style="text-align:right">40</td><td style="text-align:right;color:#1E40AF;font-weight:700">–</td><td style="text-align:right;font-weight:800">40</td><td><span style="font-size:12px;font-weight:700;color:{{s6c}}">{{s6}}</span><sc-if value="{{s6r}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{rem6}}" style="padding:3px 8px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 12px 'Source Sans 3',sans-serif;cursor:pointer">{{rl6}}</button></sc-if></td></tr>
 </tbody>
 </table>
 </div>
-<div style="display:flex;gap:14px;flex-wrap:wrap;padding:12px 20px 16px;font-size:13px;color:#3F4451;border-top:1px solid #EFECE8">
+<div style="display:flex;gap:14px;flex-wrap:wrap;padding:12px 20px 6px;font-size:13px;color:#3F4451;border-top:1px solid #EFECE8">
 <span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#93C5FD"></span>BH Bank holiday</span>
 <span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#FCD34D"></span>H Holidays</span>
 <span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#FEF08A"></span>TL Time in lieu</span>
@@ -74,10 +81,40 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 <span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#C4B5FD"></span>C Courses/meetings</span>
 <span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#374151"></span>CL Compassionate</span>
 </div>
+<div style="padding:4px 20px 14px;font-size:13px;color:#5B6170">Leave days count as 8 paid hours in Basic, except unpaid leave (0). Sick days are shown as paid here – to be confirmed with Martin Farrell.</div>
 </section>
+</sc-if>
+<sc-if value="{{tabHol}}" hint-placeholder-val="{{false}}">
+<section aria-label="Holidays booked" style="background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Holidays booked</h2><span style="font-size:14px;opacity:.9">Christmas & New Year · 21 Dec – 8 Jan</span></div>
+<div style="overflow-x:auto;padding:6px 20px 4px"><div style="min-width:860px">
+<div style="display:grid;grid-template-columns:minmax(130px,1.6fr) repeat(15,minmax(34px,1fr)) minmax(70px,.9fr);gap:3px;align-items:center;font-size:11px;font-weight:700;color:#5B6170;padding:8px 0"><span>EMPLOYEE</span><span style="text-align:center">Mon<br>21</span><span style="text-align:center">Tue<br>22</span><span style="text-align:center">Wed<br>23</span><span style="text-align:center">Thu<br>24</span><span style="text-align:center">Fri<br>25</span><span style="text-align:center">Mon<br>28</span><span style="text-align:center">Tue<br>29</span><span style="text-align:center">Wed<br>30</span><span style="text-align:center">Thu<br>31</span><span style="text-align:center">Fri<br>1</span><span style="text-align:center">Mon<br>4</span><span style="text-align:center">Tue<br>5</span><span style="text-align:center">Wed<br>6</span><span style="text-align:center">Thu<br>7</span><span style="text-align:center">Fri<br>8</span><span style="text-align:right">DAYS LEFT</span></div>
+<sc-for list="{{cal}}" as="e" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:minmax(130px,1.6fr) repeat(15,minmax(34px,1fr)) minmax(70px,.9fr);gap:3px;align-items:center;padding:5px 0;border-top:1px solid #F4F3F1">
+<span style="font-size:14px;font-weight:700">{{e.name}}</span>
+<sc-for list="{{e.d}}" as="c" hint-placeholder-count="15"><span style="height:28px;border-radius:5px;background:{{c.bg}};border:{{c.b}};font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#1F2430">{{c.t}}</span></sc-for>
+<span style="text-align:right;font-size:14px;font-weight:700;color:{{e.lc}}">{{e.left}}</span>
+</div>
+</sc-for>
+</div></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;padding:10px 20px 14px;font-size:13px;color:#3F4451">
+<span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#FCD34D"></span>Approved</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;border:2px dashed #D97706"></span>Requested – waiting</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#93C5FD"></span>Bank holiday</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:#FDBA74"></span>Unpaid</span>
+<span style="margin-left:auto">Approve a request below and it turns solid here and on the timesheet.</span></div>
+</section>
+<section aria-label="Leave balances" style="background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:14px 20px"><h2 style="margin:0;font-size:19px">Leave balances – 2026</h2></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:10px;padding:9px 20px;font-size:12px;font-weight:700;color:#5B6170;border-bottom:1px solid #EFECE8"><span>EMPLOYEE</span><span>ENTITLED</span><span>TAKEN</span><span>BOOKED</span><span>LEFT</span></div>
+<sc-for list="{{bal}}" as="x" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:10px;padding:10px 20px;border-bottom:1px solid #F4F3F1;font-size:15px"><b>{{x.n}}</b><span>{{x.e}}</span><span>{{x.t}}</span><span>{{x.b}}</span><b style="color:{{x.lc}}">{{x.l}}</b></div>
+</sc-for>
+</section>
+</sc-if>
 
 <section aria-label="Leave requests" style="background:#fff;border-radius:12px;overflow:hidden">
-<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Leave requests</h2><span style="font-size:14px;opacity:.9">{{lvPending}} waiting · requested on the crew's phone · approved leave goes onto the planner (A/L &amp; Sick) and the weekly docket</span></div>
+<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Leave requests</h2><span style="font-size:14px;opacity:.9">{{lvPending}} waiting · requested on the crew's phone · approved leave goes onto the planner (A/L &amp; Sick) and the timesheet</span></div>
 <sc-for list="{{leave}}" as="l" hint-placeholder-count="3">
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid #EFECE8">
 <div style="flex:1 1 200px;min-width:0"><div style="font-size:16px;font-weight:700">{{l.name}}</div><div style="font-size:14px;color:#5B6170">{{l.type}}</div></div>
@@ -95,6 +132,7 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 <div style="padding:12px 20px;font-size:14px;color:#5B6170;background:#FAF9F7">Each employee sees their own balance (entitlement, taken, booked, left) in My leave on the app. Sick days can be logged by the employee or added here with + Add A/L / Sick.</div>
 </section>
 
+<sc-if value="{{tabHours}}" hint-placeholder-val="{{true}}">
 <section aria-label="Overtime requests" style="background:#fff;border-radius:12px;overflow:hidden">
 <div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Overtime requests</h2><span style="font-size:14px;opacity:.9">{{pending}} waiting · sent from the job on the crew's phone</span></div>
 <sc-for list="{{reqs}}" as="r" hint-placeholder-count="5">
@@ -113,12 +151,13 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 </sc-for>
 <div style="padding:14px 20px;font-size:14px;color:#5B6170;background:#FAF9F7">Approved overtime fills the weekly overtime sheet automatically (employee no., day, date, CU and location, hours, totals), including Payroll C employees working a back week.</div>
 </section>
+</sc-if>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { d: {}, lv: {} }; }
+  constructor(p){ super(p); this.state = { d: {}, lv: {}, tab: 'hours', rem: {} }; }
   renderVals() {
     const base = [
       { id: 1, name: 'Chris', day: 'Mon 7 Dec', where: 'CU 1349001 · Fault, Skerries', note: 'Emergency call-out, one-off docket', hrs: 3 },
@@ -146,7 +185,30 @@ class Component extends DCLogic {
       return { ...l, open: !st, done: !!st, balCol: l.low ? '#B91C1C' : '#5B6170',
         doneLabel: st === 'ok' ? 'Approved ✓' : 'Declined', doneBg: st === 'ok' ? '#DCFCE7' : '#F3F4F6', doneFg: st === 'ok' ? '#166534' : '#374151',
         ok: () => this.setState({ lv: { ...this.state.lv, [l.id]: 'ok' } }), no: () => this.setState({ lv: { ...this.state.lv, [l.id]: 'no' } }) }; });
-    return { reqs, pending, leave, lvPending };
+
+    const T = { hours: 'Hours & sign-off', hol: 'Holidays booked' };
+    const tabs = Object.keys(T).map((k) => { const on = this.state.tab === k; return { label: T[k], bg: on ? '#A3191F' : 'transparent', fg: on ? '#fff' : '#1F2430', pick: () => this.setState({ tab: k }) }; });
+    const SG = { 1: 'Signed Sun 13 Dec', 2: 'Signed Mon 14 Dec', 3: '', 4: 'Signed Sun 13 Dec', 5: '', 6: 'Signed Mon 14 Dec' };
+    const sv = {}; let signedCount = 0;
+    [1,2,3,4,5,6].forEach((i) => { const ok = !!SG[i]; if (ok) signedCount++; const r = !!this.state.rem[i];
+      sv['s' + i] = ok ? SG[i] + ' ✓' : 'Not signed'; sv['s' + i + 'c'] = ok ? '#166534' : '#B91C1C'; sv['s' + i + 'r'] = !ok;
+      sv['rl' + i] = r ? 'Reminder sent ✓' : 'Remind'; sv['rem' + i] = () => this.setState({ rem: { ...this.state.rem, [i]: true } }); });
+    const BH = [4, 5], lvs = this.state.lv;
+    const mk = (name, marks, left, low) => ({ name, left, lc: low ? '#B91C1C' : '#1F2430', d: Array.from({ length: 15 }, (_, i) => { const m = marks[i];
+      if (BH.includes(i) || i === 9) return { t: 'BH', bg: '#93C5FD', b: 'none' };
+      if (!m) return { t: '', bg: '#F4F3F1', b: 'none' };
+      if (m[0] === 'P') { const ok = lvs[m[1]] === 'ok', no = lvs[m[1]] === 'no'; if (no) return { t: '', bg: '#F4F3F1', b: 'none' }; return ok ? { t: 'H', bg: '#FCD34D', b: 'none' } : { t: 'H?', bg: '#fff', b: '2px dashed #D97706' }; }
+      return { t: m, bg: m === 'UL' ? '#FDBA74' : '#FCD34D', b: 'none' }; }) });
+    const P = (id) => ['P', id];
+    const cal = [
+      mk('Seán Moran', { 6: P(1), 7: P(1), 8: P(1) }, lvs[1] === 'ok' ? '2' : '5'),
+      mk('Niamh Kelly', { 10: P(2), 11: P(2), 12: P(2), 13: P(2), 14: P(2) }, '21 (2027)'),
+      mk('Chris', { 3: 'H', 6: 'H' }, '6'),
+      mk('Tomás Doyle', {}, '4'),
+      mk('Ciarán Byrne', { 6: 'H', 7: 'H', 8: 'H' }, '3'),
+      mk('Liam Walsh', { 0: P(4), 1: P(4), 2: P(4) }, '1', true) ];
+    const bal = [['Seán Moran',21,16,lvs[1]==='ok'?3:0],['Niamh Kelly',21,21,0],['Chris',21,13,2],['Tomás Doyle',21,17,0],['Ciarán Byrne',21,15,3],['Liam Walsh',21,20,lvs[4]==='ok'?3:0]].map((x) => { const l = x[1]-x[2]-x[3]; return { n: x[0], e: x[1], t: x[2], b: x[3], l, lc: l <= 1 ? '#B91C1C' : '#1F2430' }; });
+    return { reqs, pending, leave, lvPending, tabs, tabHours: this.state.tab === 'hours', tabHol: this.state.tab === 'hol', signedCount, cal, bal, ...sv };
   }
 }
 </script>
