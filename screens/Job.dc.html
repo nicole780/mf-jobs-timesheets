@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#fff;font-size:15px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:700}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh">
+<nav class="nav" aria-label="Main" style="flex:1 1 220px;max-width:250px;background:#E31B23;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="background:#fff;padding:22px 18px 26px"><div style="color:#C8102E;font-family:Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em">MARTIN FARRELL</div><div style="color:#C8102E;font-size:10px;letter-spacing:.14em;font-weight:700;margin-left:30px">CIVIL CONTRACTING LTD.</div></div>
+<div style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MAIN</div>
+<a href="Main.dc.html">Dashboard</a>
+<a class="on" href="Job.dc.html">Jobs</a>
+<a href="Schedule.dc.html">Planner</a>
+<a href="Job.dc.html#entries">Entries</a>
+<a href="Timesheets.dc.html">Weekly Dockets</a>
+<a href="../index.html">Health &amp; Safety <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700">NEW</span></a>
+<a href="Main.dc.html#reports">Reports</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
+<a href="Timesheets.dc.html">Employees</a>
+<a href="Job.dc.html">Documents</a>
+<a href="Main.dc.html">Settings</a>
+<div style="margin-top:14px;padding:10px 14px;font-size:12px;color:#FFD9DA">Other prototypes → home</div></div></nav>
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1140px">
+<a href="Schedule.dc.html" style="font-size:15px;font-weight:600">← Back to planner</a>
+
+<section style="background:#fff;border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start">
+<div style="min-width:0">
+<div style="font-size:14px;color:#5B6170;font-weight:600">CU 1334647 · OMS 1334647 · Naas division</div>
+<h1 style="margin:4px 0 6px;font-size:28px;font-weight:800">Ballymore GAA, Co. Kildare</h1>
+<div style="font-size:15px;color:#5B6170">Received 2 Oct 2026 · Pre-planner: Chris · 5 visits · 15 photos · 9 documents · 5 comments</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+<span style="display:inline-block;padding:6px 14px;border-radius:999px;font-size:15px;font-weight:700;background:{{chipBg}};color:{{chipFg}}">{{label}}</span>
+<label style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center">Change status
+<select onChange="{{setStatus}}" value="{{status}}" style="padding:8px 10px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff">
+<option value="new">New job</option><option value="ready">Ready for poling</option><option value="redesign">Redesign</option><option value="hold">On hold</option><option value="awaiting">Awaiting switch-out</option><option value="complete">Complete</option><option value="paid">Gone for payment</option>
+</select></label>
+</div>
+</section>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist" aria-label="Show stage">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" role="tab" onClick="{{f.pick}}" style="padding:9px 16px;border-radius:999px;border:1px solid {{f.b}};background:{{f.bg}};color:{{f.fg}};font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">{{f.label}}</button></sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+<div style="flex:1.7 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="4">
+<section style="background:#fff;border-radius:12px;overflow:hidden;border-top:5px solid {{s.edge}}">
+<div style="padding:16px 20px 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:flex-start">
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:{{s.kickCol}}">{{s.kicker}}</div><h2 style="margin:2px 0 0;font-size:19px">{{s.title}}</h2><div style="font-size:14px;color:#5B6170;margin-top:2px">{{s.meta}}</div></div>
+<span style="padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{s.tagBg}};color:{{s.tagFg}}">{{s.tag}}</span>
+</div>
+<sc-if value="{{s.hasComment}}" hint-placeholder-val="{{true}}"><div style="margin:0 20px 12px;padding:10px 12px;border-radius:8px;background:#F7F6F4;font-size:15px"><b>{{s.by}}:</b> {{s.comment}}</div></sc-if>
+<sc-if value="{{s.hasPhotos}}" hint-placeholder-val="{{true}}">
+<div style="padding:0 20px 12px"><div style="font-size:13px;font-weight:700;color:#5B6170;margin-bottom:8px">PHOTOS ({{s.photoCount}}) · tap to enlarge</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{s.photos}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.open}}" style="border:none;padding:0;background:none;text-align:left;cursor:pointer;font-family:'Source Sans 3',sans-serif"><span style="display:block;aspect-ratio:4/3;border-radius:8px;background:{{p.tone}};position:relative"><span style="position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:4px">{{p.time}}</span></span><span style="display:block;font-size:13px;color:#1F2430;margin-top:4px">{{p.cap}}</span></button></sc-for>
+</div></div>
+</sc-if>
+<sc-if value="{{s.noPhotos}}" hint-placeholder-val="{{false}}"><div style="margin:0 20px 12px;font-size:14px;color:#5B6170">No photos yet. They appear here when the crew submits this stage.</div></sc-if>
+<div style="padding:10px 20px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #EFECE8">
+<sc-for list="{{s.docs}}" as="d" hint-placeholder-count="2"><a href="#docs" style="display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:8px;border:1px solid #E6E3DF;font-size:14px;font-weight:600;color:#1F2430"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>{{d}}</a></sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{viewing}}" hint-placeholder-val="{{false}}">
+<section aria-label="Photo" style="background:#1F2430;color:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="aspect-ratio:4/3;border-radius:8px;background:{{photo.tone}}"></div>
+<div style="font-size:15px;font-weight:700">{{photo.cap}}</div>
+<div style="font-size:13px;opacity:.8">{{photo.stage}} · {{photo.time}} · 53.1712, -6.6158</div>
+<button type="button" onClick="{{closePhoto}}" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:700 14px 'Source Sans 3',sans-serif;cursor:pointer">Close</button>
+</section>
+</sc-if>
+
+<section id="docs" aria-label="All documents" style="background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:17px">All documents (9)</h2><button type="button" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer">Download all</button></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Works order</span><span style="color:#5B6170">Office · 2 Oct</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Site drawing</span><span style="color:#5B6170">Office · 2 Oct</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Pre-planning sheet</span><span style="color:#5B6170">Chris · 9 Oct</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Pre-poling docket #1</span><span style="color:#5B6170">Seán M. · 14 Oct</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Pre-poling docket #2</span><span style="color:#5B6170">Seán M. · 16 Oct</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Pre-poling docket #3</span><span style="color:#5B6170">Chris · 15 Dec</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Site safety audit</span><span style="color:#5B6170">Aaron · 15 Dec</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid #EFECE8;font-size:14px"><span>Traffic management book</span><span style="color:#5B6170">Booked · 22 Dec</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 16px;font-size:14px"><span>Material issue slip (ESB)</span><span style="color:#B91C1C;font-weight:600">Not booked out</span></div>
+</div>
+</section>
+
+<section aria-label="Comments" style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div><h2 style="margin:0;font-size:17px">Comments</h2><div style="font-size:13px;color:#5B6170;margin-top:2px">Pulled through from the comments field on each docket</div></div>
+<sc-for list="{{comments}}" as="c" hint-placeholder-count="5">
+<div style="display:flex;gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:{{c.col}};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">{{c.ini}}</span><div style="min-width:0"><div style="font-size:13px;color:#5B6170"><b style="color:#1F2430">{{c.who}}</b> · {{c.when}} · {{c.src}}</div><div style="font-size:15px">{{c.text}}</div></div></div>
+</sc-for>
+</section>
+
+<section aria-label="Location" style="background:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:17px">Location pin</h2>
+<div style="font:600 14px ui-monospace,Menlo,monospace">53.1712, -6.6158</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://maps.google.com/?q=53.1712,-6.6158" style="padding:8px 12px;border-radius:8px;background:#A3191F;color:#fff;font-weight:700;font-size:14px">Open in Google Maps</a><button type="button" onClick="{{copy}}" style="padding:8px 12px;border-radius:8px;border:1px solid #E0DCD7;background:#fff;font:700 14px 'Source Sans 3',sans-serif;cursor:pointer">{{copyLabel}}</button></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2360}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { status: 'awaiting', copied: false, f: 'all', photo: null, draft: '', extra: [] }; }
+  renderVals() {
+    const S = { new: ['New job','#DBEAFE','#1E40AF'], ready: ['Ready for poling','#CCFBF1','#115E59'], redesign: ['Redesign','#EDE9FE','#5B21B6'], hold: ['On hold','#E5E7EB','#374151'], awaiting: ['Awaiting switch-out','#FEF9C3','#854D0E'], complete: ['Complete – to invoice','#FFEDD5','#9A3412'], paid: ['Gone for payment','#DCFCE7','#166534'] };
+    const st = S[this.state.status];
+    const T = ['#B9B3AA','#A8B5A2','#C2B8A8','#9FAAB0','#B4ADA2','#A9B3A6'];
+    const ph = (stage, list) => list.map((x, i) => ({ cap: x[0], time: x[1], tone: T[(i + stage.length) % T.length], stage }));
+    const all = [
+      { k: 'pre', kicker: '1 · PRE-PLANNING', title: 'Pre-planning – 9 Oct 2026', meta: 'Chris', tag: 'Ready for poling', tagBg: '#CCFBF1', tagFg: '#115E59', edge: '#0D9488', by: 'Chris', comment: '5 poles, 2 earths, 4 stays. Access from GAA car park. West side needs neighbour sign-off.',
+        photos: ph('Pre-planning', [['Site entrance','09:14'],['Pole 1 position','09:22'],['Pole 2–3 line','09:31'],['Neighbour boundary','09:40']]), docs: ['Pre-planning sheet', 'Works order', 'Site drawing'] },
+      { k: 'pole', kicker: '2 · PRE-POLING · VISIT 1', title: 'Pre-poling – 14 Oct 2026', meta: 'Seán M., Niamh K. · 8 hrs', tag: 'Return visit', tagBg: '#DBEAFE', tagFg: '#1E40AF', edge: '#2563EB', by: 'Seán M.', comment: '3 poles set east side. Ground reinstated.',
+        photos: ph('Pre-poling 1', [['Pole 1 set','10:05'],['Pole 2 set','12:40'],['Pole 3 set','14:55'],['Ground left','15:30']]), docs: ['Pre-poling docket #1'] },
+      { k: 'pole', kicker: '2 · PRE-POLING · VISIT 2', title: 'Pre-poling – 16 Oct 2026', meta: 'Seán M., Tomás D. · 6 hrs', tag: 'On hold', tagBg: '#E5E7EB', tagFg: '#374151', edge: '#6B7280', by: 'Tomás D.', comment: '1 pole set. Neighbour refused access on west side, left it there.',
+        photos: ph('Pre-poling 2', [['Pole 4 set','11:10'],['Access blocked','13:02'],['Ground left','14:20']]), docs: ['Pre-poling docket #2'] },
+      { k: 'pole', kicker: '2 · PRE-POLING · VISIT 3', title: 'Pre-poling – 15 Dec 2026', meta: 'Chris, Tomás D. · 8 hrs', tag: 'Awaiting switch-out', tagBg: '#FEF9C3', tagFg: '#854D0E', edge: '#EAB308', by: 'Chris', comment: 'West side finished. 1 extra stay added (not on ESB design).',
+        photos: ph('Pre-poling 3', [['Pole 5 set','09:48'],['Pole 6 set','11:30'],['Extra stay','13:15'],['Ground left','15:05']]), docs: ['Pre-poling docket #3', 'Site safety audit'] },
+      { k: 'so', kicker: '3 · SWITCH-OUT', title: 'Switch-out – booked 22 Dec 2026', meta: 'Ciarán B., Liam W.', tag: 'Booked', tagBg: '#DBEAFE', tagFg: '#1E40AF', edge: '#2563EB', by: 'Office', comment: 'Traffic management needed on the main road.', photos: [], docs: ['Traffic management book'] },
+      { k: 'done', kicker: '4 · JOB COMPLETE', title: 'Job complete – not signed off', meta: 'Reinstatement and final photos at sign-off', tag: 'Not started', tagBg: '#F3F4F6', tagFg: '#374151', edge: '#D1D5DB', by: '', comment: '', photos: [], docs: ['Material issue slip (ESB)'] }
+    ];
+    const f = this.state.f;
+    const stages = all.filter((s) => f === 'all' || s.k === f).map((s) => ({ ...s,
+      kickCol: s.edge === '#D1D5DB' ? '#5B6170' : (s.edge === '#EAB308' ? '#A16207' : s.edge), hasComment: !!s.comment, hasPhotos: s.photos.length > 0, noPhotos: s.photos.length === 0, photoCount: s.photos.length,
+      photos: s.photos.map((p) => ({ ...p, open: () => this.setState({ photo: p }) })) }));
+    const F = [['all','All stages'],['pre','Pre-planning'],['pole','Pre-poling (3)'],['so','Switch-out'],['done','Job complete']];
+    const filters = F.map((x) => { const on = f === x[0]; return { label: x[1], b: on ? '#A3191F' : '#D9D4CE', bg: on ? '#A3191F' : '#fff', fg: on ? '#fff' : '#1F2430', pick: () => this.setState({ f: x[0] }) }; });
+    const comments = all.filter((x) => x.comment).map((x) => ({ who: x.by, ini: x.by === 'Office' ? 'O' : x.by.split(' ').map((w) => w[0]).join('').slice(0, 2), col: x.by === 'Office' ? '#A3191F' : (x.by === 'Chris' ? '#0D9488' : '#2563EB'), when: x.title.split(' – ')[1], src: x.docs[0], text: x.comment }));
+    return { status: this.state.status, label: st[0], chipBg: st[1], chipFg: st[2],
+      setStatus: (e) => this.setState({ status: e.target.value }),
+      filters, stages, comments,
+      viewing: !!this.state.photo, photo: this.state.photo || { tone: '#999', cap: '', stage: '', time: '' },
+      closePhoto: () => this.setState({ photo: null }),
+      copyLabel: this.state.copied ? 'Copied ✓' : 'Copy coordinates',
+      copy: () => { try { navigator.clipboard.writeText('53.1712, -6.6158'); } catch (e) {} this.setState({ copied: true }); } };
+  }
+}
+</script>
+</body>
+</html>

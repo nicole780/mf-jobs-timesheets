@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#fff;font-size:15px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:700}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5B6170;text-align:left;padding:10px 14px;border-bottom:1px solid #E6E3DF;font-weight:600}
+.t td{padding:12px 14px;border-bottom:1px solid #EFECE8;font-size:14px}
+.t tbody tr:last-child td{border-bottom:none}
+.t tbody th{text-transform:none;letter-spacing:0;color:#1F2430;font-weight:600}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh">
+<nav class="nav" aria-label="Main" style="flex:1 1 220px;max-width:250px;background:#E31B23;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="background:#fff;padding:22px 18px 26px"><div style="color:#C8102E;font-family:Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em">MARTIN FARRELL</div><div style="color:#C8102E;font-size:10px;letter-spacing:.14em;font-weight:700;margin-left:30px">CIVIL CONTRACTING LTD.</div></div>
+<div style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MAIN</div>
+<a class="on" href="Main.dc.html">Dashboard</a>
+<a href="Job.dc.html">Jobs</a>
+<a href="Schedule.dc.html">Planner</a>
+<a href="Job.dc.html#entries">Entries</a>
+<a href="Timesheets.dc.html">Weekly Dockets</a>
+<a href="../index.html">Health &amp; Safety <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700">NEW</span></a>
+<a href="Main.dc.html#reports">Reports</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
+<a href="Timesheets.dc.html">Employees</a>
+<a href="Job.dc.html">Documents</a>
+<a href="Main.dc.html">Settings</a>
+<div style="margin-top:14px;padding:10px 14px;font-size:12px;color:#FFD9DA">Other prototypes → home</div></div></nav>
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;max-width:1100px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div style="font-size:13px;color:#5B6170">Tuesday 15 December 2026</div><h1 style="margin:4px 0 0;font-size:28px;font-weight:800">Dashboard</h1></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="Schedule.dc.html" style="padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #E0DCD7;color:#1F2430;font-weight:600;font-size:14px">Open planner</a><a href="#reports" style="padding:10px 16px;border-radius:10px;background:#B91C1C;color:#fff;font-weight:600;font-size:14px">Export report for ESB (PDF)</a></div>
+</div>
+
+<section aria-label="Jobs by status" style="background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:17px">All jobs by status</h2><div style="font-size:14px;color:#5B6170"><b style="color:#1F2430;font-size:22px">795</b> total jobs</div></div>
+<div style="display:flex;height:14px;border-radius:999px;overflow:hidden" aria-hidden="true">
+<div style="flex:150;background:#2563EB"></div><div style="flex:96;background:#0D9488"></div><div style="flex:22;background:#7C3AED"></div><div style="flex:31;background:#6B7280"></div><div style="flex:84;background:#EAB308"></div><div style="flex:46;background:#EA580C"></div><div style="flex:366;background:#16A34A"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#2563EB"></span>New job</div><div style="font-size:24px;font-weight:800;margin-top:4px">150</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#0D9488"></span>Ready for poling</div><div style="font-size:24px;font-weight:800;margin-top:4px">96</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#7C3AED"></span>Redesign</div><div style="font-size:24px;font-weight:800;margin-top:4px">22</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#6B7280"></span>On hold</div><div style="font-size:24px;font-weight:800;margin-top:4px">31</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#EAB308"></span>Awaiting switch-out</div><div style="font-size:24px;font-weight:800;margin-top:4px">84</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#EA580C"></span>Complete – to invoice</div><div style="font-size:24px;font-weight:800;margin-top:4px">46</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:12px 14px"><div style="font-size:13px;color:#5B6170;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#16A34A"></span>Gone for payment</div><div style="font-size:24px;font-weight:800;margin-top:4px">366</div></div>
+<div style="border:1px dashed #D9D4CE;border-radius:12px;padding:12px 14px;font-size:12px;color:#5B6170;display:flex;align-items:center">Sample data. Colours are placeholders until Martin Farrell confirm.</div>
+</div>
+</section>
+
+<section aria-label="Needs attention" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<a href="Schedule.dc.html" style="background:#fff;border-radius:14px;padding:16px;color:#1F2430;border-top:4px solid #EA580C"><div style="font-size:26px;font-weight:800">12</div><div style="font-size:14px;font-weight:600">Complete, not sent for payment</div><div style="font-size:12px;color:#5B6170;margin-top:4px">Marked complete by crews this week</div></a>
+<a href="Job.dc.html" style="background:#fff;border-radius:14px;padding:16px;color:#1F2430;border-top:4px solid #EAB308"><div style="font-size:26px;font-weight:800">8</div><div style="font-size:14px;font-weight:600">Awaiting switch-out 60+ days</div><div style="font-size:12px;color:#5B6170;margin-top:4px">Don't forget to go back</div></a>
+<a href="../index.html" style="background:#fff;border-radius:14px;padding:16px;color:#1F2430;border-top:4px solid #B91C1C"><div style="font-size:26px;font-weight:800">3</div><div style="font-size:14px;font-weight:600">H&amp;S items to close out</div><div style="font-size:12px;color:#5B6170;margin-top:4px">Flagged from audits &amp; issues</div></a>
+<a href="Timesheets.dc.html" style="background:#fff;border-radius:14px;padding:16px;color:#1F2430;border-top:4px solid #2563EB"><div style="font-size:26px;font-weight:800">5</div><div style="font-size:14px;font-weight:600">Overtime requests</div><div style="font-size:12px;color:#5B6170;margin-top:4px">Waiting for approval</div></a>
+</section>
+
+<section id="reports" aria-label="Job pipeline report" style="background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+<div><h2 style="margin:0;font-size:17px">Job pipeline – December 2026</h2><div style="font-size:13px;color:#5B6170;margin-top:2px">By poling division. Click a row to see every CU with date received, pre-planned and status.</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" onClick="{{setMonth}}" style="padding:8px 14px;border-radius:999px;border:1px solid {{mBorder}};background:{{mBg}};color:{{mFg}};font:600 13px 'Source Sans 3',sans-serif;cursor:pointer">This month</button>
+<button type="button" onClick="{{setYear}}" style="padding:8px 14px;border-radius:999px;border:1px solid {{yBorder}};background:{{yBg}};color:{{yFg}};font:600 13px 'Source Sans 3',sans-serif;cursor:pointer">Year to date</button>
+</div>
+</div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:640px">
+<thead><tr><th scope="col" style="width:28%">Poling division</th><th scope="col" style="width:14%;text-align:right">Received</th><th scope="col" style="width:14%;text-align:right">Outstanding</th><th scope="col" style="width:14%;text-align:right">Complete</th><th scope="col" style="width:14%;text-align:right">Paid</th><th scope="col" style="width:16%">Progress</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;font-size:14px;border-bottom:1px solid #EFECE8">Finglas</th><td style="text-align:right">{{r1a}}</td><td style="text-align:right">{{r1b}}</td><td style="text-align:right">{{r1c}}</td><td style="text-align:right">{{r1d}}</td><td><div style="height:8px;background:#EFECE8;border-radius:99px"><div style="width:62%;height:8px;background:#16A34A;border-radius:99px"></div></div></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;font-size:14px;border-bottom:1px solid #EFECE8">Naas</th><td style="text-align:right">{{r2a}}</td><td style="text-align:right">{{r2b}}</td><td style="text-align:right">{{r2c}}</td><td style="text-align:right">{{r2d}}</td><td><div style="height:8px;background:#EFECE8;border-radius:99px"><div style="width:48%;height:8px;background:#16A34A;border-radius:99px"></div></div></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;font-size:14px;border-bottom:1px solid #EFECE8">Portlaoise Dave</th><td style="text-align:right">{{r3a}}</td><td style="text-align:right">{{r3b}}</td><td style="text-align:right">{{r3c}}</td><td style="text-align:right">{{r3d}}</td><td><div style="height:8px;background:#EFECE8;border-radius:99px"><div style="width:55%;height:8px;background:#16A34A;border-radius:99px"></div></div></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;font-size:14px">Portlaoise Danny</th><td style="text-align:right">{{r4a}}</td><td style="text-align:right">{{r4b}}</td><td style="text-align:right">{{r4c}}</td><td style="text-align:right">{{r4d}}</td><td><div style="height:8px;background:#EFECE8;border-radius:99px"><div style="width:40%;height:8px;background:#16A34A;border-radius:99px"></div></div></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:14px"><div style="font-weight:700;font-size:14px">Crew performance</div><div style="font-size:13px;color:#5B6170;margin-top:4px">Jobs completed, audit score and vehicle checks per crew. Measure to be agreed with Martin Farrell.</div></div>
+<div style="border:1px solid #EFECE8;border-radius:12px;padding:14px"><div style="font-weight:700;font-size:14px">H&amp;S reporting</div><div style="font-size:13px;color:#5B6170;margin-top:4px">Good catches and near misses per person, audits done, open items. <a href="../index.html">Open Health &amp; Safety →</a></div></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { range: 'month' }; }
+  renderVals() {
+    const m = this.state.range === 'month';
+    const d = m ? [[18,7,6,5],[9,5,2,2],[12,6,4,2],[5,3,1,1]] : [[356,135,48,173],[86,44,9,33],[191,86,22,83],[40,24,4,12]];
+    const on = { b: '#B91C1C', bg: '#B91C1C', fg: '#fff' }, off = { b: '#E0DCD7', bg: '#fff', fg: '#1F2430' };
+    const a = m ? on : off, b = m ? off : on;
+    const v = {};
+    d.forEach((r, i) => { ['a','b','c','d'].forEach((k, j) => { v['r' + (i+1) + k] = r[j]; }); });
+    return { ...v, mBorder: a.b, mBg: a.bg, mFg: a.fg, yBorder: b.b, yBg: b.bg, yFg: b.fg,
+      setMonth: () => this.setState({ range: 'month' }), setYear: () => this.setState({ range: 'year' }) };
+  }
+}
+</script>
+</body>
+</html>

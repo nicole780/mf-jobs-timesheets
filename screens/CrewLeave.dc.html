@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My leave</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#1F2430;text-decoration:none}a:hover{color:#B71C1C}
+</style>
+</helmet>
+<div style="width:390px;height:1000px;background:#F4F3F1;color:#1F2430;display:flex;flex-direction:column;overflow:hidden">
+<header style="background:#B71C1C;color:#fff;padding:18px 16px 20px">
+<a href="CrewHome.dc.html" style="color:#fff;font-size:14px;font-weight:600">‹ Back</a>
+<h1 style="margin:10px 0 0;font-size:24px;font-weight:800">My leave</h1>
+<div style="font-size:13px;opacity:.85">Leave year Jan – Dec 2026 · Seán Moran</div>
+</header>
+<div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+
+<section aria-label="Annual leave balance" style="background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:13px;color:#5B6170;font-weight:600">Annual leave left</div><div style="font-size:40px;font-weight:800;line-height:1.1">{{left}} <span style="font-size:18px;font-weight:600;color:#5B6170">days</span></div></div><div style="font-size:13px;color:#5B6170;text-align:right">of 21 days</div></div>
+<div style="display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EFECE8" aria-hidden="true"><div style="width:{{usedPct}};background:#B71C1C"></div><div style="width:{{bookedPct}};background:#F59E0B"></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px">
+<div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#B71C1C;margin-right:6px"></span>Taken <b>14</b></div>
+<div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F59E0B;margin-right:6px"></span>Booked <b>{{booked}}</b></div>
+<div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#EFECE8;border:1px solid #D9D4CE;margin-right:6px"></span>Left <b>{{left}}</b></div>
+</div>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="background:#fff;border-radius:12px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800">2</div><div style="font-size:12px;color:#5B6170">Sick days</div></div>
+<div style="background:#fff;border-radius:12px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800">1</div><div style="font-size:12px;color:#5B6170">Unpaid</div></div>
+<div style="background:#fff;border-radius:12px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800">1.5</div><div style="font-size:12px;color:#5B6170">Time in lieu</div></div>
+</div>
+
+<section aria-label="Request leave" style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:700">Request leave</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" style="padding:9px 12px;border-radius:999px;border:2px solid {{t.b}};background:{{t.bg}};font:600 14px Inter,sans-serif;color:#1F2430;cursor:pointer">{{t.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">From<input type="date" value="2026-12-29" style="padding:11px;border-radius:10px;border:1px solid #D9D4CE;font:500 15px Inter,sans-serif"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">To<input type="date" value="2026-12-31" style="padding:11px;border-radius:10px;border:1px solid #D9D4CE;font:500 15px Inter,sans-serif"></label>
+</div>
+<div style="font-size:13px;color:#5B6170;background:#F4F3F1;border-radius:10px;padding:10px">3 working days · you'll have {{afterLeft}} days left</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Note (optional)<input value="Family over for New Year" style="padding:11px;border-radius:10px;border:1px solid #D9D4CE;font:500 15px Inter,sans-serif"></label>
+<button type="button" onClick="{{send}}" style="padding:14px;border-radius:12px;border:none;background:{{sBg}};color:#fff;font:700 16px Inter,sans-serif;cursor:pointer">{{sLabel}}</button>
+</section>
+
+<section aria-label="My requests" style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:700">My requests</div>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px"><span><b>{{sentType}}</b> · 29–31 Dec · 3 days</span><span style="padding:3px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;font-weight:700;font-size:12px">Waiting</span></div></sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px"><span><b>Annual leave</b> · 9–10 Jan 2027 · 2 days</span><span style="padding:3px 10px;border-radius:999px;background:#DCFCE7;color:#166534;font-weight:700;font-size:12px">Approved</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px"><span><b>Unpaid leave</b> · Wed 9 Dec · 1 day</span><span style="padding:3px 10px;border-radius:999px;background:#DCFCE7;color:#166534;font-weight:700;font-size:12px">Approved</span></div>
+<div style="font-size:12px;color:#5B6170">Approved leave shows on the planner and your timesheet automatically.</div>
+</section>
+</div>
+<nav aria-label="Tabs" style="background:#fff;border-top:1px solid #E6E3DF;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0 18px">
+<a href="CrewHome.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#B71C1C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+<a href="CrewJob.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#6B7280"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Jobs</a>
+<a href="CrewTime.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#6B7280"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Reports</a>
+<a href="CrewHome.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#6B7280"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { type: 'Annual leave', sent: false }; }
+  renderVals() {
+    const total = 21, taken = 14, baseBooked = 2;
+    const annual = this.state.type === 'Annual leave';
+    const booked = baseBooked + (this.state.sent && annual ? 3 : 0);
+    const left = total - taken - booked;
+    const types = ['Annual leave', 'Unpaid leave', 'Time in lieu', 'Sick day'].map((t) => { const on = this.state.type === t;
+      return { label: t, b: on ? '#B71C1C' : '#E6E3DF', bg: on ? '#FDF6F6' : '#fff', pick: () => this.setState({ type: t, sent: false }) }; });
+    return { types, left, booked, afterLeft: annual && !this.state.sent ? left - 3 : left,
+      usedPct: Math.round(taken / total * 100) + '%', bookedPct: Math.round(booked / total * 100) + '%',
+      sent: this.state.sent, sentType: this.state.type,
+      sBg: this.state.sent ? '#16A34A' : '#B71C1C', sLabel: this.state.sent ? 'Sent to office ✓' : 'Send request',
+      send: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>
