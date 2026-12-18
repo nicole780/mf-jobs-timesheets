@@ -50,7 +50,11 @@ a{color:#1F2430;text-decoration:none}a:hover{color:#B71C1C}
 <button type="button" aria-label="Add photo" style="aspect-ratio:1;border-radius:10px;border:2px dashed #E0A3A3;background:#FDF6F6;color:#B71C1C;font:700 22px Inter,sans-serif;cursor:pointer">+</button>
 </div></div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Comments<textarea rows="2" style="padding:12px;border-radius:10px;border:1px solid #D9D4CE;font:500 15px Inter,sans-serif;resize:none">West side finished. 1 extra stay added.</textarea></label>
-<button type="button" onClick="{{toggleOt}}" style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;border:1px solid {{otB}};background:{{otBg}};font:600 15px Inter,sans-serif;color:#1F2430;cursor:pointer;text-align:left"><span>Request overtime for today</span><span style="font-weight:800;color:{{otFg}}">{{otLabel}}</span></button>
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid {{otB}};background:{{otBg}}">
+<label for="ot" style="font-size:13px;font-weight:700">My overtime on this job</label>
+<div style="display:flex;align-items:center;gap:8px"><input id="ot" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0" value="{{otVal}}" onInput="{{setOt}}" style="width:90px;padding:12px;border-radius:10px;border:1px solid #D9D4CE;font:700 17px Inter,sans-serif;background:#fff"><span style="font-size:15px;font-weight:600">extra hrs</span><span style="margin-left:auto;font-size:13px;font-weight:700;color:{{otFg}}">{{otLabel}}</span></div>
+<span style="font-size:12px;color:#5B6170">Your 8 hrs basic goes in by itself. Only type the <b>extra</b> hours you did on this job. Each person puts in their own.</span>
+</div>
 </section>
 
 <section aria-label="Job status" style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;border:2px solid #B71C1C">
@@ -67,7 +71,7 @@ a{color:#1F2430;text-decoration:none}a:hover{color:#B71C1C}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1520}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { pick: null, sent: false, ot: false, copied: false }; }
+  constructor(p){ super(p); this.state = { pick: null, sent: false, ot: '', copied: false }; }
   renderVals() {
     const O = [
       ['complete', 'Complete', 'Nothing left to do on this CU', '#EA580C'],
@@ -82,8 +86,8 @@ class Component extends DCLogic {
       subBg: this.state.sent ? '#16A34A' : (ready ? '#B71C1C' : '#C9C5C0'),
       subLabel: this.state.sent ? 'Docket sent to office ✓' : (ready ? 'Submit docket' : 'Pick a status to submit'),
       submit: () => { if (ready) this.setState({ sent: true }); },
-      otLabel: this.state.ot ? '+3 hrs requested' : 'Off', otB: this.state.ot ? '#2563EB' : '#D9D4CE', otBg: this.state.ot ? '#EFF6FF' : '#fff', otFg: this.state.ot ? '#1E40AF' : '#6B7280',
-      toggleOt: () => this.setState({ ot: !this.state.ot }),
+      otVal: this.state.ot || '', otLabel: Number(this.state.ot) > 0 ? '+' + this.state.ot + ' hrs → timesheet' : 'None', otB: Number(this.state.ot) > 0 ? '#2563EB' : '#D9D4CE', otBg: Number(this.state.ot) > 0 ? '#EFF6FF' : '#fff', otFg: Number(this.state.ot) > 0 ? '#1E40AF' : '#6B7280',
+      setOt: (e) => this.setState({ ot: e.target.value }),
       copyLabel: this.state.copied ? 'Copied ✓' : 'Copy pin',
       copy: () => { try { navigator.clipboard.writeText('53.1712, -6.6158'); } catch (e) {} this.setState({ copied: true }); } };
   }
