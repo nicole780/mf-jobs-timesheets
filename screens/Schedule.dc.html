@@ -37,103 +37,116 @@ a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
 <a href="Job.dc.html">Documents</a>
 <a href="Main.dc.html">Settings</a>
 <div style="margin-top:14px;padding:10px 14px;font-size:12px;color:#FFD9DA">Other prototypes → home</div></div></nav>
-<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1100px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-<div><div style="font-size:13px;color:#5B6170">Mon 14 – Sun 20 December 2026</div><h1 style="margin:4px 0 0;font-size:28px;font-weight:800">Planner</h1></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onClick="{{openBook}}" style="padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #E0DCD7;color:#1F2430;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer">+ Book pole delivery</button><button type="button" onClick="{{openBook}}" style="padding:10px 16px;border-radius:10px;background:#B91C1C;border:none;color:#fff;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer">+ Book job</button></div>
+<main style="flex:999 1 560px;min-width:0;padding:24px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:28px;font-weight:800">Planner</h1><div style="font-size:14px;color:#5B6170;margin-top:2px">Book jobs, assign crews and mark them when they go for payment</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" style="padding:9px 14px;border-radius:6px;border:1px solid #B91C1C;background:#fff;color:#B91C1C;font:700 14px 'Source Sans 3',sans-serif">＋ Add A/L / Sick</button><button type="button" style="padding:9px 14px;border-radius:6px;border:none;background:#B91C1C;color:#fff;font:700 14px 'Source Sans 3',sans-serif">＋ Book Job</button></div>
 </div>
 
-<div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist" aria-label="Day">
-<button type="button" style="padding:10px 16px;border-radius:12px;border:1px solid #E0DCD7;background:#fff;font:500 14px 'Source Sans 3',sans-serif">Mon 14</button>
-<button type="button" style="padding:10px 16px;border-radius:12px;border:2px solid #B91C1C;background:#FDECEC;color:#B91C1C;font:700 14px 'Source Sans 3',sans-serif">Tue 15 · Today</button>
-<button type="button" style="padding:10px 16px;border-radius:12px;border:1px solid #E0DCD7;background:#fff;font:500 14px 'Source Sans 3',sans-serif">Wed 16</button>
-<button type="button" style="padding:10px 16px;border-radius:12px;border:1px solid #E0DCD7;background:#fff;font:500 14px 'Source Sans 3',sans-serif">Thu 17</button>
-<button type="button" style="padding:10px 16px;border-radius:12px;border:1px solid #E0DCD7;background:#fff;font:500 14px 'Source Sans 3',sans-serif">Fri 18</button>
+<div style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<div style="background:#F1F2F4;border-radius:6px;padding:3px;display:flex;gap:2px;flex-wrap:wrap">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="6"><span style="padding:6px 11px;border-radius:4px;font-size:14px;font-weight:700;background:{{v.bg}};color:{{v.fg}}">{{v.l}}</span></sc-for>
+</div>
+<span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">‹</span><span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">Today</span><span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">›</span>
+<span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center;font-weight:600">16/12/2026 📅</span>
+<b style="font-size:16px">Wednesday 16 December 2026</b>
+<input placeholder="Search CU, place, crew…" style="margin-left:auto;padding:8px 10px;border:1px solid #D9D4CE;border-radius:6px;font:500 14px 'Source Sans 3',sans-serif;width:200px">
+<select style="padding:8px 10px;border:1px solid #D9D4CE;border-radius:6px;font:500 14px 'Source Sans 3',sans-serif"><option>All clients</option><option>ESB</option><option>KTL</option><option>Murphy's</option><option>Ormond Tree Care</option></select>
 </div>
 
-<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#5B6170;align-items:center">
-<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#EA580C"></span>Complete – send for payment</span>
-<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#EAB308"></span>Awaiting switch-out</span>
-<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#2563EB"></span>Booked / in progress</span>
-<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#16A34A"></span>Gone for payment (drops to bottom)</span>
-</div>
-
-<section aria-label="Jobs today" style="background:#fff;border-radius:16px;padding:8px 0">
-<sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
-<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid #EFECE8;border-left:5px solid {{j.bar}};background:{{j.rowBg}}">
-<div style="flex:1 1 260px;min-width:0">
-<div style="font-size:12px;color:#5B6170">{{j.time}} · {{j.type}} · CU {{j.cu}}</div>
-<div style="font-size:16px;font-weight:700;margin-top:2px">{{j.addr}}</div>
-</div>
-<div style="flex:0 1 220px;display:flex;gap:6px;flex-wrap:wrap" aria-label="Crew">
-<sc-for list="{{j.crew}}" as="c" hint-placeholder-count="2"><span style="padding:4px 10px;border-radius:999px;background:#F4F3F1;font-size:13px;font-weight:600">{{c}}</span></sc-for>
-</div>
-<span class="chip" style="background:{{j.chipBg}};color:{{j.chipFg}}">{{j.label}}</span>
-<div style="flex:0 0 250px;display:flex;justify-content:flex-end;gap:8px;white-space:nowrap">
-<sc-if value="{{j.canPay}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{j.pay}}" style="padding:8px 12px;border-radius:10px;border:none;background:#16A34A;color:#fff;font:600 13px 'Source Sans 3',sans-serif;cursor:pointer">Mark gone for payment</button></sc-if>
-<sc-if value="{{j.paid}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{j.undo}}" style="padding:8px 12px;border-radius:10px;border:1px solid #E0DCD7;background:#fff;color:#1F2430;font:600 13px 'Source Sans 3',sans-serif;cursor:pointer">Undo</button></sc-if>
-<a href="Job.dc.html" style="padding:8px 12px;border-radius:10px;border:1px solid #E0DCD7;font-weight:600;font-size:13px;color:#1F2430">Open job</a>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#A91B21;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b style="font-size:16px">📅 Wednesday 16 December 2026 <span style="font-size:12px;font-weight:600;opacity:.9">· Today</span></b><span style="font-size:13px;font-weight:700">{{jobCount}} jobs · 9 crews <span style="margin-left:8px;padding:4px 10px;border:1px solid rgba(255,255,255,.6);border-radius:5px">🖨 Print Day</span></span></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="color:#B91C1C;font-weight:800;letter-spacing:.08em;font-size:12px;margin:14px 6px 4px;border-bottom:1px solid #EFECE8;padding-bottom:4px">{{g.client}}</div>
+<sc-for list="{{g.jobs}}" as="j" hint-placeholder-count="2">
+<div style="border-left:3px solid {{j.edge}};margin:8px 0 0 6px;padding:10px 14px 12px;border-bottom:1px solid #F1F0EE;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 6px;border-radius:3px;background:{{j.tagBg}};color:{{j.tagFg}}">{{j.tag}}</span><b style="font-size:16px">{{j.title}}</b><span style="font-size:12px;color:#5B6170">{{j.time}}</span><span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:{{j.sBg}};color:{{j.sFg}}">{{j.status}}</span></div>
+<b style="font-size:14px">{{j.cu}}</b>
+<div style="font-size:13px;color:#5B6170">🚚 {{j.kit}} &nbsp; 📍 {{j.place}}</div>
+<sc-if value="{{j.hasMat}}" hint-placeholder-val="{{true}}"><span style="align-self:flex-start;background:#FEF3C7;color:#78350F;font-size:12px;padding:3px 8px;border-radius:4px">{{j.mat}}</span></sc-if>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{j.crew}}" as="c" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #E6E3DF;border-radius:999px;padding:3px 10px 3px 3px;font-size:13px;font-weight:700"><span style="width:20px;height:20px;border-radius:50%;background:#B91C1C;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center">{{c.i}}</span>{{c.n}}</span></sc-for></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
+<span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">✎ Edit</span>
+<sc-if value="{{j.canDone}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{j.done}}" style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center;background:#15803D;border-color:#15803D;color:#fff">✓ Mark Completed</button></sc-if>
+<sc-if value="{{j.canPay}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{j.pay}}" style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center;background:#0F766E;border-color:#0F766E;color:#fff">€ Gone for payment</button></sc-if>
+<span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">📅 Move</span><a href="Job.dc.html" style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">👁 View Job</a><span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">⊘ Cancel Job</span>
 </div>
 </div>
 </sc-for>
+</sc-for>
+<div style="margin:12px 6px 2px;border:1px solid #E6E3DF;border-radius:6px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:#3F4451">＋ Book a job on Wed 16 Dec</div>
 </section>
 
-<sc-if value="{{showBook}}" hint-placeholder-val="{{false}}">
-<section aria-label="Book a job" style="background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;border:2px solid #B91C1C">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:17px">Book job – Wed 16 Dec</h2><button type="button" onClick="{{closeBook}}" aria-label="Close" style="border:none;background:none;font:600 20px 'Source Sans 3',sans-serif;cursor:pointer">×</button></div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">CU number<input value="1334647" style="padding:10px 12px;border-radius:10px;border:1px solid #D9D4CE;font:500 14px 'Source Sans 3',sans-serif"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Address (fills in from the CU)<input value="Ballymore GAA, Co. Kildare" style="padding:10px 12px;border-radius:10px;border:1px solid #D9D4CE;font:500 14px 'Source Sans 3',sans-serif"></label>
-</div>
-<div style="font-size:13px;color:#5B6170;background:#F4F3F1;border-radius:10px;padding:10px 12px">This CU already exists, so the booking is added to the same job as a new visit. No duplicate job is created.</div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Assign crew – search by name<input value="{{q}}" onChange="{{setQ}}" placeholder="Start typing a name…" style="padding:10px 12px;border-radius:10px;border:1px solid #D9D4CE;font:500 14px 'Source Sans 3',sans-serif"></label>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<sc-for list="{{people}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.toggle}}" style="padding:8px 12px;border-radius:999px;border:1px solid {{p.b}};background:{{p.bg}};color:{{p.fg}};font:600 13px 'Source Sans 3',sans-serif;cursor:pointer">{{p.name}}</button></sc-for>
-</div>
-<div style="display:flex;justify-content:flex-end;gap:10px"><button type="button" onClick="{{closeBook}}" style="padding:10px 16px;border-radius:10px;border:none;background:#B91C1C;color:#fff;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer">Save booking</button></div>
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#3F4451;color:#fff;padding:12px 16px;display:flex;justify-content:space-between"><b>A/L · Sick · Unpaid</b><span style="font-size:12px;font-weight:700">4 off</span></div>
+<sc-for list="{{off}}" as="o" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-bottom:1px solid #F1F0EE;font-size:14px"><b style="width:150px">{{o.n}}</b><span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:{{o.bg}};color:{{o.fg}}">{{o.t}}</span><span style="font-size:12px;color:#6B7280">Today only</span><span style="margin-left:auto;display:flex;gap:6px"><span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">✎ Edit</span><span style="padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">✕ Remove</span></span></div>
+</sc-for>
 </section>
-</sc-if>
+</div>
+
+<aside style="flex:0 1 300px;min-width:260px;display:flex;flex-direction:column;gap:16px">
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#A91B21;color:#fff;padding:12px 14px;font-weight:800;margin:-12px -12px 12px;border-radius:8px 8px 0 0">Day Summary</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6"><div style="background:#F7F6F4;border-radius:6px;padding:10px 12px"><div style="font-size:22px;font-weight:800;color:{{t.c}}">{{t.n}}</div><div style="font-size:12px;color:#5B6170;font-weight:600">{{t.l}}</div></div></sc-for>
+</div>
+</section>
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#A91B21;color:#fff;padding:12px 14px;font-weight:800;margin:-12px -12px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between">⚠ Subbies on Site<span>3</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><b>GKTM</b><span style="color:#5B6170;font-size:12px">Traffic management</span><b>3</b></div>
+<span style="display:inline-block;margin-top:10px;padding:5px 10px;border-radius:6px;border:1px solid #D9D4CE;background:#fff;font:700 13px 'Source Sans 3',sans-serif;cursor:pointer;color:#1F2430;display:inline-flex;gap:5px;align-items:center">Week Summary</span>
+</section>
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#A91B21;color:#fff;padding:12px 14px;font-weight:800;margin:-12px -12px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between">Available Crew<span>6</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{avail}}" as="a" hint-placeholder-count="6"><span style="border:1px solid #E6E3DF;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700">{{a}}</span></sc-for></div>
+</section>
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px">
+<div style="background:#A91B21;color:#fff;padding:12px 14px;font-weight:800;margin:-12px -12px 12px;border-radius:8px 8px 0 0">🗒 Day Notes</div>
+<div style="border:1px solid #E6E3DF;border-radius:6px;padding:10px;min-height:70px;font-size:14px;background:#FFFDF5">Two crews in Ballymore – start 07:30 sharp.</div>
+</section>
+<section style="background:#fff;border:1px solid #E6E3DF;border-radius:8px;padding:12px;font-size:13px">
+<b>Status colours</b>
+<div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+<sc-for list="{{legend}}" as="s" hint-placeholder-count="8"><span style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:{{s.c}}"></span>{{s.l}}</span></sc-for>
+</div>
+</section>
+</aside>
+</div>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1060}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
 class Component extends DCLogic {
-  constructor(p){
-    super(p);
-    this.state = { paid: {}, showBook: false, q: '', picked: { 'Chris S.': true } };
-  }
+  constructor(p){ super(p); this.state = { st: {} }; }
   renderVals() {
-    const base = [
-      { id: 1, time: '07:30', type: 'Pre-poling', cu: '1351120', addr: 'Boley, Co. Kildare', crew: ['Seán M.', 'Niamh K.'], st: 'complete' },
-      { id: 2, time: '07:30', type: 'Switch-out', cu: '1348806', addr: 'Ballydavis, Co. Laois', crew: ['Ciarán B.'], st: 'complete' },
-      { id: 3, time: '07:30', type: 'Pre-poling', cu: '1334647', addr: 'Ballymore GAA, Co. Kildare', crew: ['Chris S.', 'Tomás D.'], st: 'awaiting' },
-      { id: 4, time: '08:00', type: 'Pole delivery', cu: '3 CUs', addr: 'Driver run – Naas depot', crew: ['Mark R.'], st: 'booked' },
-      { id: 5, time: '08:00', type: 'Pre-poling', cu: '1352274', addr: 'Monasterevin, Co. Kildare', crew: ['Liam W.'], st: 'booked' },
-      { id: 6, time: '07:30', type: 'Switch-out', cu: '1349913', addr: 'Kildangan, Co. Kildare', crew: ['Seán M.'], st: 'paid' }
-    ];
-    const S = {
-      complete: { label: 'Complete', bar: '#EA580C', chipBg: '#FFEDD5', chipFg: '#9A3412', rowBg: '#FFF7F0', rank: 0 },
-      awaiting: { label: 'Awaiting switch-out', bar: '#EAB308', chipBg: '#FEF9C3', chipFg: '#854D0E', rowBg: '#fff', rank: 1 },
-      booked: { label: 'Booked', bar: '#2563EB', chipBg: '#DBEAFE', chipFg: '#1E40AF', rowBg: '#fff', rank: 2 },
-      paid: { label: 'Gone for payment', bar: '#16A34A', chipBg: '#DCFCE7', chipFg: '#166534', rowBg: '#F7FBF8', rank: 3 }
-    };
-    const jobs = base.map((j) => {
-      const st = this.state.paid[j.id] ? 'paid' : j.st;
-      const wasComplete = j.st === 'complete';
-      return { ...j, ...S[st], canPay: st === 'complete', paid: st === 'paid' && wasComplete,
-        pay: () => this.setState({ paid: { ...this.state.paid, [j.id]: true } }),
-        undo: () => { const p = { ...this.state.paid }; delete p[j.id]; this.setState({ paid: p }); } };
-    }).sort((a, b) => a.rank - b.rank);
-    const all = ['Chris S.', 'Seán M.', 'Niamh K.', 'Tomás D.', 'Ciarán B.', 'Liam W.', 'Mark R.', 'Aaron', 'Darren', 'Gary N.'];
-    const q = this.state.q.toLowerCase();
-    const people = all.filter((n) => !q || n.toLowerCase().includes(q)).map((n) => {
-      const on = !!this.state.picked[n];
-      return { name: on ? '✓ ' + n : n, b: on ? '#B91C1C' : '#E0DCD7', bg: on ? '#FDECEC' : '#fff', fg: on ? '#B91C1C' : '#1F2430',
-        toggle: () => this.setState({ picked: { ...this.state.picked, [n]: !on } }) };
-    });
-    return { jobs, people, q: this.state.q, showBook: this.state.showBook,
-      setQ: (e) => this.setState({ q: e.target.value }),
-      openBook: () => this.setState({ showBook: true }), closeBook: () => this.setState({ showBook: false }) };
+    const S = { 'New Job': ['#F1F0EE', '#4B5060'], 'Ready for polling': ['#DBEAFE', '#1E40AF'], 'Waiting on S/O': ['#FEF3C7', '#92400E'], 'On hold': ['#FFEDD5', '#9A3412'], 'Redesign': ['#EDE9FE', '#5B21B6'], 'Booked': ['#DBEAFE', '#1E40AF'], 'Completed': ['#DCFCE7', '#166534'], 'Gone for payment': ['#CCFBF1', '#115E59'], 'Paid': ['#BBF7D0', '#14532D'] };
+    const T = { pp: ['PRE-POLING', '#FDE2E2', '#B91C1C', '#DC2626'], so: ['SWITCH OUT', '#DBEAFE', '#1E40AF', '#2563EB'], ph: ['PLANT HIRE', '#DCFCE7', '#166534', '#16A34A'], tr: ['TRAFFIC', '#FFEDD5', '#9A3412', '#EA580C'] };
+    const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const J = [
+      ['ESB', 1, 'pp', 'Pre-poling', '07:30', 'CU 1334647 BALLYMORE GAA', 'Vac, TM, mini', 'Naas', '5 poles 2 earths 4 stays', ['Chris', 'Tomás Doyle'], 'Booked'],
+      ['ESB', 2, 'pp', 'Pre-poling', '07:30', 'CU 1352274 MONASTEREVIN', 'TM, Vac, mini', 'Naas', '2xpots & 1x219 pot', ['Seán Moran', 'Niamh Kelly', 'Liam Walsh'], 'Booked'],
+      ['ESB', 3, 'so', 'Switch out', '07:30', 'CU 1348806 BALLYDAVIS', 'JCB, TM', 'Portlaoise Dave', '2X262 5XSTAY 2X25M', ['Ciarán Byrne', 'Paul Keane'], 'Completed'],
+      ['ESB', 4, 'so', 'Switch out', '07:30', 'CU 1349913 KILDANGAN · 1x262 2x45m', 'track', 'Naas', '1X262 2X45M', ['Gary Nolan', 'Declan Hayes'], 'Waiting on S/O'],
+      ['ESB', 5, 'pp', 'Pre-poling', '07:30', 'CU 1351120 BOLEY', 'JCB and track', 'Portlaoise Oisin', '', ['Eoin Brady', 'Rory Quinlan'], 'On hold'],
+      ['KTL', 6, 'ph', 'athlone', '07:30', '1x Track · Supervisor', 'Track', 'Athlone', '', ['Owen Tierney', 'Brian Kavanagh'], 'Booked'],
+      ['Ormond Tree Care', 7, 'tr', 'Carlow', '08:00', 'Subbies: GKTM x3', 'TM', 'Carlow', '3 man crew', [], 'Booked'] ];
+    const st = this.state.st;
+    const groups = []; let completed = 0, paid = 0;
+    J.forEach((r) => { const id = r[1], s = st[id] || r[10], t = T[r[2]];
+      if (s === 'Completed') completed++; if (s === 'Gone for payment') paid++;
+      let g = groups.find((x) => x.client === r[0]); if (!g) { g = { client: r[0], jobs: [] }; groups.push(g); }
+      g.jobs.push({ tag: t[0], tagBg: t[1], tagFg: t[2], edge: t[3], title: r[3], time: r[4], cu: r[5], kit: r[6], place: r[7], mat: r[8], hasMat: !!r[8],
+        crew: r[9].length ? r[9].map((n) => ({ n, i: ini(n) })) : [{ n: 'No crew assigned', i: '–' }], status: s, sBg: S[s][0], sFg: S[s][1],
+        canDone: !['Completed', 'Gone for payment', 'Paid'].includes(s), canPay: s === 'Completed',
+        done: () => this.setState({ st: { ...st, [id]: 'Completed' } }), pay: () => this.setState({ st: { ...st, [id]: 'Gone for payment' } }) }); });
+    const views = ['Day', 'Week', 'Month', 'Payment', 'Subbies', 'A/L & Sick (4)'].map((l, i) => ({ l, bg: i === 0 ? '#fff' : 'transparent', fg: i === 0 ? '#B91C1C' : '#1F2430' }));
+    const tiles = [[J.length, 'Jobs booked', '#1F2430'], [9, 'Crews out', '#1F2430'], [15, 'People on jobs', '#1F2430'], [4, 'Off (A/L / sick)', '#1F2430'], [completed, 'Completed', '#166534'], [paid, 'Gone for payment', '#B91C1C']].map((x) => ({ n: x[0], l: x[1], c: x[2] }));
+    const off = [['Mark Ryan', 'A/L', '#DBEAFE', '#1E40AF'], ['Siobhán Daly', 'Sick', '#FEE2E2', '#991B1B'], ['Shane Duffy', 'Unpaid', '#FEF3C7', '#92400E'], ['Kevin Moore', 'A/L', '#DBEAFE', '#1E40AF']].map((o) => ({ n: o[0], t: o[1], bg: o[2], fg: o[3] }));
+    const legend = Object.keys(S).filter((k) => k !== 'Booked').map((k) => ({ l: k, c: S[k][1] }));
+    return { views, groups, jobCount: J.length, tiles, off, avail: ['Colin M.', 'Daniel W.', 'Luis B.', 'Pat H.', 'Sean H.', 'Mark R.'], legend };
   }
 }
 </script>
